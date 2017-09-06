@@ -30,6 +30,7 @@ export PYTHONPATH=$PYTHONPATH:/home/pi/models:/home/pi/models/slim
 ```
 
 
+***
 ### Download pre-trained model
 
 ```
