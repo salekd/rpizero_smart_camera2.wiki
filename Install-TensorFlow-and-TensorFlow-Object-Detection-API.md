@@ -38,7 +38,27 @@ wget http://download.tensorflow.org/models/object_detection/ssd_mobilenet_v1_coc
 tar -zxvf ssd_mobilenet_v1_coco_11_06_2017.tar.gz
 ```
 
+
+
+
 ```
 sudo apt-get install libjpeg-dev
 sudo pip install Pillow
+```
+
+
+
+https://stackoverflow.com/questions/45229165/how-can-i-serve-the-faster-rcnn-with-resnet-101-model-with-tensorflow-serving
+
+```
+cd models/object_detection
+python models/object_detection/export_inference_graph.py \
+--pipeline_config_path=models/object_detection/samples/configs/ssd_mobilenet_v1_coco.config \
+--trained_checkpoint_prefix=ssd_mobilenet_v1_coco_11_06_2017/model.ckpt \
+--output_directory /tmp/model/1 \
+--export_as_saved_model --input_type=image_tensor
+```
+
+```
+tensorflow_model_server --port=9000 —model_name=ssd_mobilenet_v1_coco --model_base_path=/tmp/model --enable_batching=true
 ```
