@@ -26,6 +26,8 @@ sudo rm /var/swap.img
 ***
 ### Build Bazel
 
+https://bazel.build/
+
 ```
 sudo apt-get update && sudo apt-get install oracle-java8-jdk
 java -version
