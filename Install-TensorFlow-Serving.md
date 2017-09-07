@@ -34,3 +34,8 @@ java -version
 ```
 
 https://github.com/samjabrahams/tensorflow-on-raspberry-pi/blob/master/GUIDE.md
+
+```
+wget https://github.com/bazelbuild/bazel/releases/download/0.5.4/bazel-0.5.4-dist.zip
+unzip -d bazel bazel-0.5.4-dist.zip
+```
