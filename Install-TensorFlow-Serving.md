@@ -39,3 +39,11 @@ https://github.com/samjabrahams/tensorflow-on-raspberry-pi/blob/master/GUIDE.md
 wget https://github.com/bazelbuild/bazel/releases/download/0.5.4/bazel-0.5.4-dist.zip
 unzip -d bazel bazel-0.5.4-dist.zip
 ```
+
+Add -J-Xmx500M to the line below in scripts/bootstrap/compile.sh
+
+```
+  run "${JAVAC}" -classpath "${classpath}" -sourcepath "${sourcepath}" \
+      -d "${output}/classes" -source "$JAVA_VERSION" -target "$JAVA_VERSION" \
+      -encoding UTF-8 "@${paramfile}" -J-Xmx500M
+```
