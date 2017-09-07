@@ -1,6 +1,9 @@
 ### Install TensorFlow
 
+As of August 2017, TensorFlow binaries for Raspberry Pi Zero are available. Read the blog by Pete Warden on how to build the binaries by cross-compiling on x86 Linux machine:
 https://petewarden.com/2017/08/20/cross-compiling-tensorflow-for-the-raspberry-pi/
+
+The binaries can be easily obtained in the following way:
 
 ```
 sudo apt-get install libblas-dev liblapack-dev python-dev libatlas-base-dev gfortran python-setuptools
@@ -33,32 +36,24 @@ export PYTHONPATH=$PYTHONPATH:/home/pi/models:/home/pi/models/slim
 ***
 ### Download pre-trained model
 
+This page lists the available pre-trained models for the object detection: https://github.com/tensorflow/models/blob/master/object_detection/g3doc/detection_model_zoo.md
+
+The models are trained on the COCO dataset http://mscoco.org/
+
 ```
 wget http://download.tensorflow.org/models/object_detection/ssd_mobilenet_v1_coco_11_06_2017.tar.gz
 tar -zxvf ssd_mobilenet_v1_coco_11_06_2017.tar.gz
 ```
 
-
-
+Get ready for testing the object detection by installing the packages below
 
 ```
 sudo apt-get install libjpeg-dev
 sudo pip install Pillow
 ```
 
-
-
-https://stackoverflow.com/questions/45229165/how-can-i-serve-the-faster-rcnn-with-resnet-101-model-with-tensorflow-serving
+and run the test from this repository:
 
 ```
-cd models/object_detection
-python models/object_detection/export_inference_graph.py \
---pipeline_config_path=models/object_detection/samples/configs/ssd_mobilenet_v1_coco.config \
---trained_checkpoint_prefix=ssd_mobilenet_v1_coco_11_06_2017/model.ckpt \
---output_directory /tmp/model/1 \
---export_as_saved_model --input_type=image_tensor
-```
-
-```
-tensorflow_model_server --port=9000 —model_name=ssd_mobilenet_v1_coco --model_base_path=/tmp/model --enable_batching=true
+python object_detection_test.py
 ```
