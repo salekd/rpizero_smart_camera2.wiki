@@ -47,3 +47,20 @@ Add -J-Xmx500M to the line below in scripts/bootstrap/compile.sh
       -d "${output}/classes" -source "$JAVA_VERSION" -target "$JAVA_VERSION" \
       -encoding UTF-8 "@${paramfile}" -J-Xmx500M
 ```
+
+```
+sudo ./compile.sh
+```
+
+Unfortunately, I am getting the following error at the end...
+
+```
+ERROR: No toolchain found for cpu 'arm'. Valid cpus are: [
+  piii,
+  armeabi-v7a,
+  x64_windows_msvc,
+  x64_windows_msys,
+  s390x,
+  ios_x86_64,
+].
+```
