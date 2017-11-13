@@ -9,7 +9,8 @@ brew install ruby
 brew cask install docker
 ```
 
-Build a container:
+Copy Dockerfile.devel from https://github.com/tensorflow/serving/blob/master/tensorflow_serving/tools/docker/Dockerfile.devel
+and build a container:
 
 ```
 wget https://github.com/tensorflow/serving/blob/master/tensorflow_serving/tools/docker/Dockerfile.devel
