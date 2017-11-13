@@ -41,7 +41,6 @@ The instructions below on how to prepare a model for TensorFlow Serving are base
 https://stackoverflow.com/questions/45229165/how-can-i-serve-the-faster-rcnn-with-resnet-101-model-with-tensorflow-serving
 
 ```
-cd models/object_detection
 python models/object_detection/export_inference_graph.py \
 --pipeline_config_path=models/object_detection/samples/configs/ssd_mobilenet_v1_coco.config \
 --trained_checkpoint_prefix=ssd_mobilenet_v1_coco_11_06_2017/model.ckpt \
