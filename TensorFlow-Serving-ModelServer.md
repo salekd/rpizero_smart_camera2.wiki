@@ -1,3 +1,38 @@
+### Get TensorFlow Serving ModelServer via Docker
+
+https://www.tensorflow.org/serving/docker
+
+Install Docker:
+
+```
+brew install ruby
+brew install docker
+```
+
+Build a container:
+
+```
+docker build --pull -t $USER/tensorflow-serving-devel -f Dockerfile.devel .
+```
+
+Run the container:
+
+```
+docker run -it $USER/tensorflow-serving-devel
+```
+
+Clone, configure and test Tensorflow Serving in the running container:
+
+```
+git clone --recurse-submodules https://github.com/tensorflow/serving
+cd serving/tensorflow
+./configure
+cd ..
+bazel test tensorflow_serving/...
+```
+
+
+***
 ### Prepare the model for TensorFlow Serving
 
 The instructions below on how to prepare a model for TensorFlow Serving are based on the discussion here:
