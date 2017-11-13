@@ -13,7 +13,6 @@ Copy Dockerfile.devel from https://github.com/tensorflow/serving/blob/master/ten
 and build a container:
 
 ```
-wget https://github.com/tensorflow/serving/blob/master/tensorflow_serving/tools/docker/Dockerfile.devel
 docker build --pull -t $USER/tensorflow-serving-devel -f Dockerfile.devel .
 ```
 
