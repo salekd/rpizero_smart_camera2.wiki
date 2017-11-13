@@ -2,11 +2,11 @@
 
 https://www.tensorflow.org/serving/docker
 
-Install Docker:
+Install Docker and make sure it is running.
 
 ```
 brew install ruby
-brew install docker
+brew cask install docker
 ```
 
 Build a container:
