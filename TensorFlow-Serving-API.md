@@ -19,3 +19,10 @@ sudo update-alternatives --remove-all g++
 sudo update-alternatives --install /usr/bin/gcc gcc /usr/bin/gcc-4.9 1 --slave /usr/bin/g++ g++ /usr/bin/g++-4.9
 sudo update-alternatives --config gcc
 ```
+
+Query the service using the external IP address:
+
+```
+wget https://github.com/salekd/rpizero_smart_camera/raw/master/camera.JPG
+python tensorflow_serving/example/inception_client.py --server=192.168.2.2:9000 --image=/path/to/my_cat_image.jpg
+```
