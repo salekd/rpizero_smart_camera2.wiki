@@ -118,6 +118,12 @@ bazel-bin/tensorflow_serving/example/inception_client --server=localhost:9000 --
 ***
 ### Create Kubernetes Deployment and Service
 
+Install Kubernetes command-line tool, kubectl, to deploy and manage applications on Kubernetes:
+
+```
+brew install kubectl
+```
+
 The deployment consists of 3 replica of inception_inference server controlled by a Kubernetes Deployment. The replicas are exposed externally by a Kubernetes Service along with an External Load Balancer. We create them using the example Kubernetes config in https://github.com/tensorflow/serving/tree/master/tensorflow_serving/example/inception_k8s.yaml
 
 ```
