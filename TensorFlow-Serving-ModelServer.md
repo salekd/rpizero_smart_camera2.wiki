@@ -72,7 +72,7 @@ tar xzf inception-v3-2016-03-01.tar.gz
 bazel-bin/tensorflow_serving/example/inception_saved_model --checkpoint_dir=inception-v3 --output_dir=/tmp/inception-export
 ```
 
-Detach from the container using Ctrl+p + Ctrl+q and commit all changes to a new image.
+Detach from the container using Ctrl+p + Ctrl+q and commit all changes to a new image `$USER/inception_serving`.
 
 ```
 docker commit inception_container $USER/inception_serving
