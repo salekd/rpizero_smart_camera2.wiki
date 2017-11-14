@@ -116,6 +116,33 @@ bazel-bin/tensorflow_serving/example/inception_client --server=localhost:9000 --
 
 
 ***
+### Create Kubernetes Deployment and Service
+
+The deployment consists of 3 replica of inception_inference server controlled by a Kubernetes Deployment. The replicas are exposed externally by a Kubernetes Service along with an External Load Balancer. We create them using the example Kubernetes config in https://github.com/tensorflow/serving/tree/master/tensorflow_serving/example/inception_k8s.yaml
+
+```
+kubectl create -f inception_k8s.yaml
+```
+
+To view status of the deployment and pods:
+
+```
+kubectl get deployments
+kubectl get pods
+```
+
+To view status of the service:
+
+```
+kubectl get services
+kubectl describe service inception-service
+```
+
+We can now query the service at its external address from our local host or from a Raspberry Pi Zero.
+
+
+
+***
 ### Prepare a model for TensorFlow Serving
 
 In this section describes how to prepare a different model for TensorFlow Serving, for example SSD MobileNet v1.
