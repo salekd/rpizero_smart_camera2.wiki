@@ -1,3 +1,8 @@
+This wiki describes my attempt to install TensorFlow Serving on a Raspberry Pi Zero. I followed the instructions in https://github.com/samjabrahams/tensorflow-on-raspberry-pi/blob/master/GUIDE.md specific to Raspberry Pi 2 or 3 Model B. I failed to build Bazel, receiving an error related to the CPU architecture.
+
+
+
+*** 
 ### Increase swap memory
 
 Increase the swap memory size in /etc/dphys-swapfile
@@ -26,14 +31,10 @@ sudo rm /var/swap.img
 ***
 ### Build Bazel
 
-https://bazel.build/
-
 ```
 sudo apt-get update && sudo apt-get install oracle-java8-jdk
 java -version
 ```
-
-https://github.com/samjabrahams/tensorflow-on-raspberry-pi/blob/master/GUIDE.md
 
 ```
 wget https://github.com/bazelbuild/bazel/releases/download/0.5.4/bazel-0.5.4-dist.zip
