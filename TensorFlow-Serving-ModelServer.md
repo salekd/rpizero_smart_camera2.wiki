@@ -109,7 +109,7 @@ bazel-bin/tensorflow_serving/model_servers/tensorflow_model_server --port=9000 -
 Query the server with `inception_client.py`
 
 ```
-wget https://github.com/salekd/rpizero_smart_camera2/raw/master/camera.JPG
+wget https://github.com/salekd/rpizero_smart_camera/raw/master/camera.JPG
 bazel-bin/tensorflow_serving/example/inception_client --server=localhost:9000 --image=camera.JPG
 ```
 
