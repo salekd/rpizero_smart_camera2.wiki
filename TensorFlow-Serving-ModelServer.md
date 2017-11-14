@@ -8,6 +8,9 @@ Links:
 
 The model serving is done using a Docker container, running on a desktop computer. I closely followed the instructions given in the official documentation here: https://www.tensorflow.org/serving/serving_inception
 
+The Docker container is available at https://hub.docker.com/r/salekd/inception_serving/ and it can be deployed automatically using Kubernetes. Therefore, you can skip the initial instructions on how to create such container and proceed directly to section
+https://github.com/salekd/rpizero_smart_camera2/wiki/TensorFlow-Serving-ModelServer#create-kubernetes-deployment-and-service
+
 I tried running TensorFlow Serving ModelServer on a Raspberry Pi Zero directly, but failed to install it. For more details on this endeavour, see the notes in https://github.com/salekd/rpizero_smart_camera2/wiki/Notes
 
 
