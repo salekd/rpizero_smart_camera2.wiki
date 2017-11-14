@@ -63,7 +63,7 @@ bazel build -c opt tensorflow_serving/model_servers:tensorflow_model_server
 
 
 ***
-### Prepare the model for TensorFlow Serving
+### Prepare a model for TensorFlow Serving
 
 In this section describes how to prepare a different model for TensorFlow Serving, for example SSD MobileNet v1.
 The instructions below are based on the discussion here:
