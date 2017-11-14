@@ -31,4 +31,4 @@ https://github.com/salekd/rpizero_smart_camera/wiki/AWS-on-Raspberry-Pi
 
 I followed the instructions described in https://pybit.es/python-smtplib.html to enable sending e-mail notifications.
 
-Generate new App password for 2-Step Verification in your Google account through https://security.google.com/settings/security/apppasswords and specify both your e-mail address and the code in the `process_last_photo.cfg` configuration file.
+You will need to generate new App password for 2-Step Verification in your Google account through https://security.google.com/settings/security/apppasswords and specify both your e-mail address and the code in the `process_last_photo.cfg` configuration file.
