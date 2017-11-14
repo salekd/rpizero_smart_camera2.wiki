@@ -25,7 +25,7 @@ brew cask install docker
 You will need to increase the memory resources dedicated to Docker from default 2GB to something like 8GB. This is to avoid the error during building the TensorFlow Serving code with Bazel described in
 https://github.com/tensorflow/serving/issues/590
 
-The memory usage can be monitored by
+The memory usage can be monitored in a separate terminal by
 
 ```
 docker stats
