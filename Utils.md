@@ -1,4 +1,4 @@
-### Motion
+### Motion detection
 
 A snapshot is taken when a motion is detected using the Motion software package.
 https://github.com/Motion-Project/motion
@@ -11,7 +11,7 @@ The only modification that is needed is to change the command that gets executed
 
 
 ***
-### Upload images to Amazon S3
+### Uploading images to Amazon S3
 
 The images taken by the security camera will be archived in Amazon S3.
 Create an S3 bucket called `rpizero-smart-camera-archive` in https://s3.console.aws.amazon.com/s3/home
