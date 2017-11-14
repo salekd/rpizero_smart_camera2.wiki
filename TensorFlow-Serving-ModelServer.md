@@ -82,6 +82,31 @@ docker stop inception_container
 
 
 ***
+### Test running in a local Docker container
+
+Test the serving workflow locally using the built image.
+
+```
+docker run -it $USER/inception_serving
+```
+
+Start the server:
+
+```
+cd serving
+bazel-bin/tensorflow_serving/model_servers/tensorflow_model_server --port=9000 --model_name=inception --model_base_path=/tmp/inception-export &> inception_log &
+```
+
+Query the server with `inception_client.py`
+
+```
+wget https://github.com/salekd/rpizero_smart_camera/raw/master/camera.JPG
+bazel-bin/tensorflow_serving/example/inception_client --server=localhost:9000 --image=camera.JPG
+```
+
+
+
+***
 ### Prepare a model for TensorFlow Serving
 
 In this section describes how to prepare a different model for TensorFlow Serving, for example SSD MobileNet v1.
