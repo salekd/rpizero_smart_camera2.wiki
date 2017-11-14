@@ -29,6 +29,6 @@ https://github.com/salekd/rpizero_smart_camera/wiki/AWS-on-Raspberry-Pi
 ***
 ### E-mail notifications
 
-https://stackoverflow.com/questions/10147455/how-to-send-an-email-with-gmail-as-provider-using-python
+I followed the instructions described in https://pybit.es/python-smtplib.html to enable sending e-mail notifications.
 
-https://www.google.com/settings/security/lesssecureapps
+Generate new App password for 2-Step Verification in your Google account through https://security.google.com/settings/security/apppasswords and specify both your e-mail address and the code in the `process_last_photo.cfg` configuration file.
