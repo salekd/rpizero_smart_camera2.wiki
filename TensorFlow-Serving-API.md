@@ -24,5 +24,5 @@ Query the service using the external IP address:
 
 ```
 wget https://github.com/salekd/rpizero_smart_camera/raw/master/camera.JPG
-python tensorflow_serving/example/inception_client.py --server=192.168.2.2:9000 --image=/path/to/camera.JPG
+python tensorflow_serving/example/inception_client.py --server=192.168.2.2:9000 --image=camera.JPG
 ```
