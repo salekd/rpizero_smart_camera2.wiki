@@ -165,6 +165,8 @@ kubectl describe service inception-service
 
 We can now query the service at its external address from our local host or from a Raspberry Pi Zero as described in https://github.com/salekd/rpizero_smart_camera2/wiki/TensorFlow-Serving-API
 
+Do not forget to stop Minikube with `minikube stop` once the server is no longer in use, otherwise it will keep using resources.
+
 
 
 ***
