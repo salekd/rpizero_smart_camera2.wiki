@@ -165,7 +165,7 @@ We can now query the service at its external address from our local host or from
 ***
 ### Prepare a model for TensorFlow Serving
 
-In this section describes how to prepare a different model for TensorFlow Serving, for example SSD MobileNet v1.
+This section describes how to prepare a different model for TensorFlow Serving, for example SSD MobileNet v1.
 The instructions below are based on the discussion here:
 https://stackoverflow.com/questions/45229165/how-can-i-serve-the-faster-rcnn-with-resnet-101-model-with-tensorflow-serving
 
