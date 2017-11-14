@@ -62,6 +62,25 @@ bazel build -c opt tensorflow_serving/model_servers:tensorflow_model_server
 ```
 
 
+
+***
+### Export the Inception-v3 model and commit Docker image for deployment
+
+```
+curl -O http://download.tensorflow.org/models/image/imagenet/inception-v3-2016-03-01.tar.gz
+tar xzf inception-v3-2016-03-01.tar.gz
+bazel-bin/tensorflow_serving/example/inception_saved_model --checkpoint_dir=inception-v3 --output_dir=/tmp/inception-export
+```
+
+Detach from the container using Ctrl+p + Ctrl+q and commit all changes to a new image.
+
+```
+docker commit inception_container $USER/inception_serving
+docker stop inception_container
+```
+
+
+
 ***
 ### Prepare a model for TensorFlow Serving
 
