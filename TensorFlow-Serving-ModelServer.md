@@ -121,6 +121,8 @@ bazel-bin/tensorflow_serving/example/inception_client --server=localhost:9000 --
 ***
 ### Create Kubernetes Deployment and Service
 
+Install VirtualBox from https://www.virtualbox.org/wiki/Downloads
+
 Since we wish to run a server locally, install Minikube as described here:
 * https://github.com/kubernetes/minikube/releases
 * https://kubernetes.io/docs/getting-started-guides/minikube/#installation
