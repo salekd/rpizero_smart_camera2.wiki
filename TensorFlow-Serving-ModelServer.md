@@ -65,7 +65,7 @@ bazel build -c opt tensorflow_serving/model_servers:tensorflow_model_server
 ***
 ### Prepare the model for TensorFlow Serving
 
-In this section describes how to prepare a different model, for example SSD MobileNet v1, for TensorFlow Serving.
+In this section describes how to prepare a different model for TensorFlow Serving, for example SSD MobileNet v1.
 The instructions below are based on the discussion here:
 https://stackoverflow.com/questions/45229165/how-can-i-serve-the-faster-rcnn-with-resnet-101-model-with-tensorflow-serving
 
