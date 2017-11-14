@@ -118,6 +118,20 @@ bazel-bin/tensorflow_serving/example/inception_client --server=localhost:9000 --
 ***
 ### Create Kubernetes Deployment and Service
 
+Since we wish to run a server locally, install Minikube as described here:
+* https://github.com/kubernetes/minikube/releases
+* https://kubernetes.io/docs/getting-started-guides/minikube/#installation
+
+```
+curl -Lo minikube https://storage.googleapis.com/minikube/releases/v0.23.0/minikube-darwin-amd64 && chmod +x minikube && sudo mv minikube /usr/local/bin/
+```
+
+Start Minikube:
+
+```
+minikube start
+```
+
 Install Kubernetes command-line tool, kubectl, to deploy and manage applications on Kubernetes:
 
 ```
