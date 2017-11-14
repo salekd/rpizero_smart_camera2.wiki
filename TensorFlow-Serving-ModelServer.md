@@ -138,7 +138,7 @@ kubectl get services
 kubectl describe service inception-service
 ```
 
-We can now query the service at its external address from our local host or from a Raspberry Pi Zero.
+We can now query the service at its external address from our local host or from a Raspberry Pi Zero as described in https://github.com/salekd/rpizero_smart_camera2/wiki/TensorFlow-Serving-API
 
 
 
