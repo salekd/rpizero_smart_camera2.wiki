@@ -79,6 +79,15 @@ docker commit inception_container $USER/inception_serving
 docker stop inception_container
 ```
 
+Push the new image to Docker Cloud.
+
+```
+export DOCKER_ID_USER="salekd"
+docker login
+docker tag $USER/inception_serving $DOCKER_ID_USER/inception_serving
+docker push $DOCKER_ID_USER/inception_serving
+```
+
 
 
 ***
@@ -100,7 +109,7 @@ bazel-bin/tensorflow_serving/model_servers/tensorflow_model_server --port=9000 -
 Query the server with `inception_client.py`
 
 ```
-wget https://github.com/salekd/rpizero_smart_camera/raw/master/camera.JPG
+wget https://github.com/salekd/rpizero_smart_camera2/raw/master/camera.JPG
 bazel-bin/tensorflow_serving/example/inception_client --server=localhost:9000 --image=camera.JPG
 ```
 
