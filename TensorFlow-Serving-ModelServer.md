@@ -163,9 +163,31 @@ kubectl get services
 kubectl describe service inception-service
 ```
 
-We can now query the service at its external address from our local host or from a Raspberry Pi Zero as described in https://github.com/salekd/rpizero_smart_camera2/wiki/TensorFlow-Serving-API
+The service is running now. However, it is only accessible from your local machine. The next section describes how to enable remote access through port forwarding.
 
 Do not forget to stop Minikube with `minikube stop` once the server is no longer in use, otherwise it will keep using resources.
+
+
+
+***
+### Port forwarding
+
+To enable port forwarding to the inception-deployment pod, we need to get its name first.
+
+``` 
+kubectl get pods
+NAME                                    READY     STATUS    RESTARTS   AGE
+inception-deployment-5fc48768d6-xctpf   1/1       Running   0          42m
+```
+
+Listen on port 9000 locally, forwarding to 9000 in the pod:
+
+```
+kubectl port-forward inception-deployment-5fc48768d6-xctpf 9000:9000
+Forwarding from 127.0.0.1:9000 -> 9000
+```
+
+We can now query the service from a Raspberry Pi Zero as described in https://github.com/salekd/rpizero_smart_camera2/wiki/TensorFlow-Serving-API
 
 
 
