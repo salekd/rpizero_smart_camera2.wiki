@@ -200,7 +200,7 @@ We can now query the service from a Raspberry Pi Zero as described in https://gi
 
 
 ***
-### Prepare a model for TensorFlow Serving
+### TensorFlow Serving with MobileNet
 
 This section describes how to prepare a different model for TensorFlow Serving, for example SSD MobileNet v1.
 The instructions below are based on the discussion here:
@@ -227,3 +227,7 @@ The exported model can be found in this git repository and it is also part of th
 
 Serving of SSD MobileNet v1 can be deployed directly with Kubernetes using this file
 https://github.com/salekd/rpizero_smart_camera2/blob/master/mobilenet_k8s.yaml
+
+```
+kubectl create -f mobilenet_k8s.yaml
+```
