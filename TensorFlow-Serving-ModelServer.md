@@ -1,14 +1,12 @@
 This wiki describes how to serve **Inception-v3** and **SSD MobileNet v1** models with TensorFlow Serving.
 
-1. Inception-v3 is trained for the ImageNet Large Visual Recognition Challenge using the data from 2012. This is a standard task in computer vision, where models try to classify entire images into 1000 classes. These classes are not really suitable for a security camera since human-related labels are missing (see http://image-net.org/challenges/LSVRC/2014/browse-synsets)
-%BR%
-Links:
+1. Inception-v3 is trained for the ImageNet Large Visual Recognition Challenge using the data from 2012. This is a standard task in computer vision, where models try to classify entire images into 1000 classes. These classes are not really suitable for a security camera since human-related labels are missing (see http://image-net.org/challenges/LSVRC/2014/browse-synsets). Links:
   * https://github.com/tensorflow/models/tree/master/research/inception
   * http://arxiv.org/abs/1512.00567
   * http://image-net.org/
 
 2. SSD MobileNet v1 is a small, low-latency, low-power model parameterized to meet the resource constraints of on-device or embedded application. The model used here is trained on the COCO dataset containing 100 common classes.
-%BR%
+
 Links:
   * release on the google research blog: https://research.googleblog.com/2017/06/mobilenets-open-source-models-for.html
   * performance comparison: https://github.com/tensorflow/models/blob/master/research/slim/nets/mobilenet_v1.md
