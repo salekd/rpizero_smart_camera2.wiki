@@ -1,3 +1,5 @@
+### Install python API
+
 In order to run the client code of TensorFlow Serving, install the python API.
 
 ```
@@ -20,9 +22,20 @@ sudo update-alternatives --install /usr/bin/gcc gcc /usr/bin/gcc-4.9 1 --slave /
 sudo update-alternatives --config gcc
 ```
 
-Query the service using the external IP address:
+
+
+***
+### Query the server
+
+Create the ssh tunnel to the machine on your local network where the server runs.
+
+```
+ssh -nNT -L 9000:localhost:9000 salekd@192.168.2.2
+```
+
+Query the server:
 
 ```
 wget https://github.com/salekd/rpizero_smart_camera/raw/master/camera.JPG
-python tensorflow_serving/example/inception_client.py --server=192.168.2.2:9000 --image=camera.JPG
+python tensorflow_serving/example/inception_client.py --server=localhost:9000 --image=camera.JPG
 ```
