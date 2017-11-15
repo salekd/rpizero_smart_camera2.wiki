@@ -27,13 +27,27 @@ sudo update-alternatives --config gcc
 ***
 ### Query the server
 
-Create the ssh tunnel to the machine on your local network where the server runs.
+Create the ssh tunnel from Raspberry Pi to the machine on your local network where the server runs.
 
 ```
 ssh -nNT -L 9000:localhost:9000 salekd@192.168.2.2
 ```
 
-Query the server:
+You can check that the tunnel is alive in the following way. On the server side, open the port for listening:
+
+```
+nc -l localhost 9000
+```
+
+Make connection from Raspberry Pi and type something
+
+```
+nc localhost 9000
+```
+
+The text you type here, on Raspberry Pi, will be mirrored on the server side.
+
+Test that TensorFlow Serving works by querying the server from Raspberry Pi:
 
 ```
 wget https://github.com/salekd/rpizero_smart_camera/raw/master/camera.JPG
