@@ -222,3 +222,7 @@ Run the model server:
 ```
 tensorflow_model_server --port=9000 —model_name=ssd_mobilenet_v1_coco --model_base_path=/tmp/mobilenet-export --enable_batching=true
 ```
+
+The exported model can be found in this git repository and it is also part of this Docker image https://hub.docker.com/r/salekd/inception_serving/
+Serving of SSD MobileNet v1 can be deployed directly with Kubernetes using this file
+https://github.com/salekd/rpizero_smart_camera2/blob/master/mobilenet_k8s.yaml
