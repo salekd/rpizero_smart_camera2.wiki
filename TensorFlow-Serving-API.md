@@ -57,7 +57,7 @@ python tensorflow_serving/example/inception_client.py --server=localhost:9000 --
 
 
 ***
-### SSH
+### SSH with public-key authentication
 
 It is handy to enable the SSH connection without the need to write a password every time. This can be achieved with public-key authentication. The steps below are taken from here:
 https://www.howtoforge.com/set-up-ssh-with-public-key-authentication-debian-etch
@@ -88,3 +88,48 @@ UsePAM			no
 ```
 
 You will be able to SSH to the remote machine from your Raspberry Pi without entering a password now.
+
+
+
+***
+### Persistent SSH tunnel with AutoSSH
+
+It is also possible to create a permanent SSH tunnel already during boot time. The instructions below are taken from https://www.everythingcli.org/ssh-tunnelling-for-fun-and-profit-autossh/
+
+```
+sudo apt-get install autossh
+```
+
+Create new file `/etc/systemd/system/autossh-tfserving-tunnel.service` containing the following lines:
+
+```
+[Unit]
+ssh -nNT -L 9000:localhost:9000 salekd@192.168.2.2
+Description=AutoSSH tunnel service on port 9000
+After=network.target
+
+[Service]
+Environment="AUTOSSH_GATETIME=0"
+ExecStart=/usr/bin/autossh -M 0 -o "ServerAliveInterval 30" -o "ServerAliveCountMax 3" -NL 9000:localhost:9000 salekd@192.168.2.2 -p 1022
+
+[Install]
+WantedBy=multi-user.target
+```
+
+Tell systemd that we have added some stuff:
+
+```
+systemctl daemon-reload
+```
+
+Start the service:
+
+```
+systemctl start autossh-tfserving-tunnel.service
+```
+
+Enable the service during boot time:
+
+```
+systemctl enable autossh-tfserving-tunnel.service
+```
