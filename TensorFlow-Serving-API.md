@@ -53,3 +53,38 @@ Test that TensorFlow Serving works by querying the server from Raspberry Pi:
 wget https://github.com/salekd/rpizero_smart_camera/raw/master/camera.JPG
 python tensorflow_serving/example/inception_client.py --server=localhost:9000 --image=camera.JPG
 ```
+
+
+
+***
+### SSH
+
+It is handy to enable the SSH connection without the need to write a password every time. This can be achieved with public-key authentication. The steps below are taken from here:
+https://www.howtoforge.com/set-up-ssh-with-public-key-authentication-debian-etch
+
+Generate new pair of private and public keys on your Raspberry Pi, copy it to the remote machine and delete the public key.
+
+```
+chmod 700 ~/.ssh
+ssh-keygen
+scp ~/.ssh/id_rsa.pub salekd@192.168.2.2:~/.ssh/.
+rm .ssh/id_rsa.pub
+```
+
+On the remote machine, add the public key to authorized keys.
+
+```
+chmod 700 ~/.ssh
+cat .ssh/id_rsa.pub >> ~/.ssh/authorized_keys
+chmod 600 ~/.ssh/authorized_keys
+```
+
+Make sure the following settings are in the `/etc/ssh/sshd_config` file on the remote machine and restart.
+
+```
+PermitRootLogin		no
+PasswordAuthentication	no
+UsePAM			no
+```
+
+You will be able to SSH to the remote machine from your Raspberry Pi without entering a password now.
