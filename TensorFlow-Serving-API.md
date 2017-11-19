@@ -99,7 +99,7 @@ You will be able to SSH to the remote machine from your Raspberry Pi without ent
 ***
 ### Persistent SSH tunnel with AutoSSH
 
-It is also possible to create a permanent SSH tunnel already during boot time. This means that you will not have to execute this command every time by hand.
+It is also possible to create a permanent SSH tunnel already during boot time. This means that you will not have to execute this command every time by hand:
 
 ```
 ssh -nNT -L 9000:localhost:9000 salekd@192.168.2.2
