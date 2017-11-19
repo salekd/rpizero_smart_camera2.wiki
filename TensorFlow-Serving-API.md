@@ -2,6 +2,7 @@ This wiki describes how to install the TensorFlow Serving python API that is use
 
 
 
+***
 ### Install python API
 
 In order to run the client code of TensorFlow Serving, install the python API.
