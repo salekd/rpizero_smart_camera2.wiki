@@ -96,6 +96,8 @@ You will be able to SSH to the remote machine from your Raspberry Pi without ent
 
 It is also possible to create a permanent SSH tunnel already during boot time. The instructions below are taken from https://www.everythingcli.org/ssh-tunnelling-for-fun-and-profit-autossh/
 
+Install AutoSSH:
+
 ```
 sudo apt-get install autossh
 ```
