@@ -94,7 +94,13 @@ You will be able to SSH to the remote machine from your Raspberry Pi without ent
 ***
 ### Persistent SSH tunnel with AutoSSH
 
-It is also possible to create a permanent SSH tunnel already during boot time. The instructions below are taken from https://www.everythingcli.org/ssh-tunnelling-for-fun-and-profit-autossh/
+It is also possible to create a permanent SSH tunnel already during boot time. This means that you will not have to execute this command every time by hand.
+
+```
+ssh -nNT -L 9000:localhost:9000 salekd@192.168.2.2
+```
+
+The instructions below are taken from https://www.everythingcli.org/ssh-tunnelling-for-fun-and-profit-autossh/
 
 Install AutoSSH:
 
@@ -106,7 +112,6 @@ Create new file `/etc/systemd/system/autossh-tfserving-tunnel.service` containin
 
 ```
 [Unit]
-ssh -nNT -L 9000:localhost:9000 salekd@192.168.2.2
 Description=AutoSSH tunnel service on port 9000
 After=network.target
 
@@ -121,17 +126,17 @@ WantedBy=multi-user.target
 Tell systemd that we have added some stuff:
 
 ```
-systemctl daemon-reload
+sudo systemctl daemon-reload
 ```
 
 Start the service:
 
 ```
-systemctl start autossh-tfserving-tunnel.service
+sudo systemctl start autossh-tfserving-tunnel.service
 ```
 
 Enable the service during boot time:
 
 ```
-systemctl enable autossh-tfserving-tunnel.service
+sudo systemctl enable autossh-tfserving-tunnel.service
 ```
