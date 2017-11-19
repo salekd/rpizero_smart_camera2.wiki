@@ -112,12 +112,13 @@ Create new file `/etc/systemd/system/autossh-tfserving-tunnel.service` containin
 
 ```
 [Unit]
-Description=AutoSSH tunnel service on port 9000
+Description=AutoSSH tunnel service
 After=network.target
 
 [Service]
-Environment="AUTOSSH_GATETIME=0"
-ExecStart=/usr/bin/autossh -M 0 -o "ServerAliveInterval 30" -o "ServerAliveCountMax 3" -NL 9000:localhost:9000 salekd@192.168.2.2 -p 1022
+User=pi
+Type=forking
+ExecStart=/usr/bin/autossh -M 0 -o "ServerAliveInterval 30" -o "ServerAliveCountMax 3" -nNT -L 9000:localhost:9000 salekd@192.168.2.2
 
 [Install]
 WantedBy=multi-user.target
