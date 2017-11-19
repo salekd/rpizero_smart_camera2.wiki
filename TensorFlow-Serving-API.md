@@ -1,3 +1,7 @@
+This wiki describes how to install the TensorFlow Serving python API that is used to query the server from Raspberry Pi. An SSH tunnel is necessary for this. At the beginning, instructions are given on how to setup such tunnel manually and how to test that TensorFlow Serving is working. The subsequent sections talk about enabling an SSH connection without password, using public-key authentication, and setting up a persistent SSH tunnel using AutoSSH.
+
+
+
 ### Install python API
 
 In order to run the client code of TensorFlow Serving, install the python API.
